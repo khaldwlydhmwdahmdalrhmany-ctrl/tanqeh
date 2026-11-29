@@ -6,7 +6,6 @@ import {
   Droplets,
   MapPin,
   ShieldCheck,
-  Truck,
   Wrench,
 } from 'lucide-react';
 import { breadcrumb, SITE_URL, useSeo } from '../lib/seo';
@@ -179,21 +178,32 @@ export default function JumboTankFilterPage() {
                 اسألنا عبر واتساب
               </a>
             </div>
-            <div className="mt-8 grid max-w-xl grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
-                <p className="text-sm text-blue-100">الفلتر الإيطالي</p>
-                <p className="mt-1 text-xl font-black">١٬٥٠٠ ريال</p>
-                <p className="mt-1 text-xs text-cyan-100">ضمان ١٠ سنوات</p>
-              </div>
-              <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
-                <p className="text-sm text-blue-100">الفلتر الفيتنامي</p>
-                <p className="mt-1 text-xl font-black">٩٠٠ ريال</p>
-                <p className="mt-1 text-xs text-cyan-100">ضمان سنتين</p>
-              </div>
+            <div className="mt-8 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
+              <a href="#italian-option" className="rounded-2xl border border-cyan-200/30 bg-white/10 p-4 transition hover:bg-white/15">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-extrabold">الفلتر الإيطالي</p>
+                    <p className="mt-1 text-xs text-blue-100">ضمان ١٠ سنوات</p>
+                  </div>
+                  <p className="whitespace-nowrap text-2xl font-black sm:text-3xl">١٬٥٠٠ <span className="text-sm">ريال</span></p>
+                </div>
+                <p className="mt-3 rounded-xl bg-white/10 px-3 py-2 text-xs font-bold text-cyan-100">
+                  السعر يشمل التوصيل والتركيب داخل الرياض
+                </p>
+              </a>
+              <a href="#vietnamese-option" className="rounded-2xl border border-emerald-200/30 bg-white/10 p-4 transition hover:bg-white/15">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-extrabold">الفلتر الفيتنامي</p>
+                    <p className="mt-1 text-xs text-blue-100">ضمان سنتين</p>
+                  </div>
+                  <p className="whitespace-nowrap text-2xl font-black sm:text-3xl">٩٠٠ <span className="text-sm">ريال</span></p>
+                </div>
+                <p className="mt-3 rounded-xl bg-white/10 px-3 py-2 text-xs font-bold text-cyan-100">
+                  السعر يشمل التوصيل والتركيب داخل الرياض
+                </p>
+              </a>
             </div>
-            <p className="mt-4 text-xs leading-6 text-blue-100">
-              السعران يشملان التوصيل والتركيب داخل الرياض.
-            </p>
           </div>
 
           <div className="order-1 mx-auto w-full max-w-xl lg:order-2">
@@ -229,7 +239,7 @@ export default function JumboTankFilterPage() {
           </div>
 
           <div className="mt-9 grid gap-6 lg:grid-cols-2">
-            <article className="relative overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg shadow-blue-950/5">
+            <article id="italian-option" className="relative scroll-mt-24 overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg shadow-blue-950/5">
               <div className="absolute right-5 top-5 z-10 rounded-full bg-blue-950 px-3 py-1.5 text-xs font-extrabold text-white">
                 ضمان أطول
               </div>
@@ -242,22 +252,26 @@ export default function JumboTankFilterPage() {
                 />
               </div>
               <div className="p-6 sm:p-8">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p className="text-sm font-bold text-blue-700">صنع في إيطاليا</p>
-                    <h3 className="mt-1 text-xl font-black text-slate-950 sm:text-2xl">
-                      فلتر جامبو ثلاثي إيطالي
-                    </h3>
+                <p className="text-sm font-bold text-blue-700">صنع في إيطاليا</p>
+                <h3 className="mt-1 text-xl font-black text-slate-950 sm:text-2xl">
+                  فلتر جامبو ثلاثي إيطالي للخزان العلوي
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  خيار إيطالي لفلتر ماء جامبو ثلاثي على الخزان العلوي، لمن يفضل ضماناً أطول. السعر ١٬٥٠٠ ريال، ويشمل التوصيل والتركيب داخل الرياض.
+                </p>
+                <div className="mt-5 grid gap-3 sm:grid-cols-[1fr_auto]">
+                  <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4">
+                    <p className="text-xs font-bold text-blue-800">السعر شامل التوصيل والتركيب في الرياض</p>
+                    <p className="mt-1 text-3xl font-black leading-tight text-blue-950 sm:text-4xl">١٬٥٠٠ <span className="text-base">ريال</span></p>
                   </div>
-                  <div className="text-left">
-                    <p className="text-2xl font-black text-slate-950">١٬٥٠٠ ريال</p>
-                    <p className="mt-1 text-xs font-semibold text-slate-500">شامل التوصيل والتركيب</p>
+                  <div className="flex min-w-32 flex-col justify-center rounded-2xl bg-slate-50 px-5 py-4">
+                    <p className="text-xs font-bold text-slate-500">مدة الضمان</p>
+                    <p className="mt-1 text-xl font-black text-slate-950">١٠ سنوات</p>
                   </div>
                 </div>
-                <ul className="mt-6 space-y-3 text-sm leading-6 text-slate-700">
-                  <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-emerald-600" /><span>فلتر ماء جامبو ثلاثي للخزان العلوي</span></li>
-                  <li className="flex items-start gap-2"><ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-blue-700" /><span>ضمان لمدة ١٠ سنوات</span></li>
-                  <li className="flex items-start gap-2"><Truck className="mt-1 h-4 w-4 shrink-0 text-blue-700" /><span>توصيل وتركيب داخل الرياض ضمن السعر</span></li>
+                <ul className="mt-5 grid gap-2 text-sm leading-6 text-slate-700 sm:grid-cols-2">
+                  <li className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-emerald-600" /><span>ثلاث مراحل للترشيح</span></li>
+                  <li className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-emerald-600" /><span>مخصص للخزان العلوي</span></li>
                 </ul>
                 <a
                   href={whatsappLink(ITALIAN_MESSAGE)}
@@ -277,7 +291,7 @@ export default function JumboTankFilterPage() {
               </div>
             </article>
 
-            <article className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-blue-950/5">
+            <article id="vietnamese-option" className="relative scroll-mt-24 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-blue-950/5">
               <div className="absolute right-5 top-5 z-10 rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-extrabold text-emerald-800">
                 سعر أقل
               </div>
@@ -290,22 +304,26 @@ export default function JumboTankFilterPage() {
                 />
               </div>
               <div className="p-6 sm:p-8">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p className="text-sm font-bold text-blue-700">صنع في فيتنام</p>
-                    <h3 className="mt-1 text-xl font-black text-slate-950 sm:text-2xl">
-                      فلتر جامبو ثلاثي فيتنامي
-                    </h3>
+                <p className="text-sm font-bold text-blue-700">صنع في فيتنام</p>
+                <h3 className="mt-1 text-xl font-black text-slate-950 sm:text-2xl">
+                  فلتر جامبو ثلاثي فيتنامي للخزان العلوي
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  خيار فيتنامي بسعر أقل، لفلتر مياه جامبو ثلاثي مخصص للخزان العلوي. السعر ٩٠٠ ريال، ويشمل التوصيل والتركيب داخل الرياض.
+                </p>
+                <div className="mt-5 grid gap-3 sm:grid-cols-[1fr_auto]">
+                  <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-4">
+                    <p className="text-xs font-bold text-emerald-800">السعر شامل التوصيل والتركيب في الرياض</p>
+                    <p className="mt-1 text-3xl font-black leading-tight text-emerald-950 sm:text-4xl">٩٠٠ <span className="text-base">ريال</span></p>
                   </div>
-                  <div className="text-left">
-                    <p className="text-2xl font-black text-slate-950">٩٠٠ ريال</p>
-                    <p className="mt-1 text-xs font-semibold text-slate-500">شامل التوصيل والتركيب</p>
+                  <div className="flex min-w-32 flex-col justify-center rounded-2xl bg-slate-50 px-5 py-4">
+                    <p className="text-xs font-bold text-slate-500">مدة الضمان</p>
+                    <p className="mt-1 text-xl font-black text-slate-950">سنتان</p>
                   </div>
                 </div>
-                <ul className="mt-6 space-y-3 text-sm leading-6 text-slate-700">
-                  <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-emerald-600" /><span>فلتر مياه للخزان العلوي بثلاث مراحل</span></li>
-                  <li className="flex items-start gap-2"><ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-blue-700" /><span>ضمان لمدة سنتين</span></li>
-                  <li className="flex items-start gap-2"><Truck className="mt-1 h-4 w-4 shrink-0 text-blue-700" /><span>توصيل وتركيب داخل الرياض ضمن السعر</span></li>
+                <ul className="mt-5 grid gap-2 text-sm leading-6 text-slate-700 sm:grid-cols-2">
+                  <li className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-emerald-600" /><span>ثلاث مراحل للترشيح</span></li>
+                  <li className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-emerald-600" /><span>مخصص للخزان العلوي</span></li>
                 </ul>
                 <a
                   href={whatsappLink(VIETNAMESE_MESSAGE)}
