@@ -486,7 +486,7 @@ export default function JumboTankFilterPage() {
         </div>
       </section>
 
-      <section className="px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
+      <section className="px-4 pb-16 text-white sm:px-6 lg:px-8 lg:pb-20">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 rounded-3xl bg-gradient-to-br from-blue-950 to-blue-700 p-7 text-center text-white sm:p-10 md:flex-row md:text-right">
           <div>
             <h2 className="text-2xl font-black sm:text-3xl">تحتاج مساعدة في اختيار الفلتر؟</h2>
