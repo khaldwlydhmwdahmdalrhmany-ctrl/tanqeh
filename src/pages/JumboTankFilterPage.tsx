@@ -1,10 +1,12 @@
 import {
   ArrowLeft,
+  BadgeCheck,
+  Check,
   ChevronDown,
   Droplets,
   MapPin,
-  MessageSquare,
   ShieldCheck,
+  Wrench,
 } from 'lucide-react';
 import { breadcrumb, SITE_URL, useSeo } from '../lib/seo';
 import { PHONE } from '../lib/schema';
@@ -132,7 +134,18 @@ export default function JumboTankFilterPage() {
             acceptedAnswer: {
               '@type': 'Answer',
               text: item.answer,
-            },  return (
+            },
+          })),
+        },
+        breadcrumb([
+          { name: 'الرئيسية', path: '/' },
+          { name: 'فلتر جامبو للخزان العلوي', path: PAGE_PATH },
+        ]),
+      ],
+    },
+  });
+
+  return (
     <div className="bg-white pb-20 md:pb-0">
       <section id="options" className="relative scroll-mt-24 overflow-hidden border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <div className="pointer-events-none absolute -right-28 -top-24 h-72 w-72 rounded-full bg-blue-200/40 blur-3xl" />
