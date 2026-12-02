@@ -4,7 +4,7 @@
  */
 
 import React, { useEffect } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation, useMatch } from 'react-router-dom';
 import { Phone, MessageSquare } from 'lucide-react';
 import Header from './Header';
 import Footer from './Footer';
@@ -23,6 +23,7 @@ function ScrollToTop() {
 
 export default function Layout() {
   const legal = useLegalHash();
+  const jumboPage = useMatch('/jumbo-water-filter-riyadh');
 
   useEffect(() => {
     const trackContactClick = (event: MouseEvent) => {
@@ -67,7 +68,9 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <Footer onOpenLegal={legal.open} />
+      <div className={jumboPage ? 'pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0' : undefined}>
+        <Footer onOpenLegal={legal.open} />
+      </div>
 
       {legal.openTab && (
         <Legal tab={legal.openTab} onChangeTab={legal.open} onClose={legal.close} />
@@ -75,7 +78,7 @@ export default function Layout() {
 
       {/* FLOATING ACTION CTA BAR - Critical for conversions */}
       <aside
-        className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[120] flex flex-col gap-3"
+        className={`fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[120] flex-col gap-3 ${jumboPage ? 'hidden md:flex' : 'flex'}`}
         aria-label="خيارات التواصل السريع"
       >
         <a

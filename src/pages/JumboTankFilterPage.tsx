@@ -5,6 +5,8 @@ import {
   ChevronDown,
   Droplets,
   MapPin,
+  MessageSquare,
+  Phone,
   ShieldCheck,
   Wrench,
 } from 'lucide-react';
@@ -146,7 +148,7 @@ export default function JumboTankFilterPage() {
   });
 
   return (
-    <div className="bg-white pb-20 md:pb-0">
+    <div className="bg-white">
       <section id="options" className="relative scroll-mt-24 overflow-hidden border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <div className="pointer-events-none absolute -right-28 -top-24 h-72 w-72 rounded-full bg-blue-200/40 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-cyan-100/60 blur-3xl" />
@@ -587,13 +589,21 @@ export default function JumboTankFilterPage() {
         </div>
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-[100] border-t border-slate-200 bg-white/95 px-3 py-3 pl-24 shadow-[0_-6px_24px_rgba(15,23,42,0.08)] backdrop-blur md:hidden">
-        <div className="flex items-center gap-2">
+      <nav aria-label="خيارات طلب فلتر الجامبو" className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-6px_24px_rgba(15,23,42,0.08)] backdrop-blur md:hidden">
+        <div className="mx-auto flex max-w-lg items-center gap-2">
           <a
             href="#options"
             className="flex min-h-11 flex-1 items-center justify-center rounded-xl bg-blue-950 px-3 text-center text-xs font-extrabold text-white"
           >
             الأسعار والخيارات
+          </a>
+          <a
+            href={`tel:${PHONE}`}
+            id="jumbo-filter-mobile-call"
+            aria-label="اتصل للاستفسار عن فلتر الجامبو"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-700 text-white"
+          >
+            <Phone className="h-5 w-5" aria-hidden="true" />
           </a>
           <a
             href={whatsappLink(GENERAL_MESSAGE)}
@@ -606,10 +616,10 @@ export default function JumboTankFilterPage() {
             aria-label="اسأل نثال الحياة عبر واتساب"
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white"
           >
-            <MessageSquare className="h-5 w-5" />
+            <MessageSquare className="h-5 w-5" aria-hidden="true" />
           </a>
         </div>
-      </div>
+      </nav>
     </div>
   );
 }
